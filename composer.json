@@ -12,6 +12,7 @@
         "php": ">=7.4",
         "yiisoft/yii2": "^2.0"
     },
+
     "authors": [
         {
             "name": "laiwenhao1111",
@@ -19,7 +20,10 @@
         }
     ],
     "repositories": [
-        { "type": "vcs", "url": "https://gitee.com/laiwenhao1111/wenhaowrap.git" }
+        { "type": "vcs", "url": "https://gitee.com/laiwenhao1111/wenhaowrap.git" },
+        {
+            "packagist.org": false
+        }
     ]
 
 }
