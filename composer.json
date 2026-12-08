@@ -1,0 +1,25 @@
+{
+    "name": "wenhao/wrap",
+    "description": "通用数据回填引擎：查询 + 批量回填，项目侧注册配置即可使用",
+    "license": "MIT",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Wenhao\\Wrap\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.4",
+        "yiisoft/yii2": "^2.0"
+    },
+    "authors": [
+        {
+            "name": "laiwenhao1111",
+            "email": "1991304907@qq.com"
+        }
+    ],
+    "repositories": [
+        { "type": "vcs", "url": "https://gitee.com/laiwenhao1111/wenhaowrap.git" }
+    ]
+
+}
