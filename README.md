@@ -6,7 +6,7 @@
 ## 安装
 
 ```bash
-composer require wenhao/wrap
+composer require wenhao/base-wrap
 ```
 
 > 如果是私有包，先在项目的 composer.json 里加仓库源：
