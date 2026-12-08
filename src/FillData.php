@@ -4,7 +4,6 @@ namespace Wenhao\Wrap;
 
 use Closure;
 use InvalidArgumentException;
-use yii\db\ActiveQuery;
 
 /**
  * 通用数据回填引擎
@@ -124,7 +123,7 @@ class FillData
     }
 
     /** 公共查询骨架 */
-    private static function baseQuery(string $fillName): ActiveQuery
+    private static function baseQuery(string $fillName)
     {
         $config = self::config($fillName);
         /** @var Closure $query */
