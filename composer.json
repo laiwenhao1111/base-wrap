@@ -11,18 +11,10 @@
     "require": {
         "php": ">=7.4"
     },
-
     "authors": [
         {
             "name": "laiwenhao1111",
             "email": "1991304907@qq.com"
         }
-    ],
-    "repositories": [
-        { "type": "vcs", "url": "https://gitee.com/laiwenhao1111/wenhaowrap.git" },
-        {
-            "packagist.org": false
-        }
     ]
-
 }
