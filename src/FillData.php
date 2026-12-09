@@ -177,4 +177,12 @@ class FillData
         }
         return array_keys($out);
     }
+
+
+    /** 是否已注册 */
+    public static function test(string $fillName): bool
+    {
+        return isset(self::$configs[$fillName]);
+    }
+
 }
