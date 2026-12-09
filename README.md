@@ -1,7 +1,10 @@
 # wenhao/base-wrap
 
-通用数据回填引擎。包本身不依赖任何业务模型，各项目 composer 引入后，
-写一个子类覆盖 `fillCondition()` 注册本项目的填充类型，即可使用统一的查询 + 回填 API。
+通用 PHP 工具包。包含：
+
+- **FillData**：通用数据回填引擎。包本身不依赖任何业务模型，各项目 composer 引入后，
+  写一个子类覆盖 `fillCondition()` 注册本项目的填充类型，即可使用统一的查询 + 回填 API。
+- **DateHelper**：日期时间工具类（格式化、月/周/年起止、日期区间遍历）。
 
 ## 安装
 
@@ -120,6 +123,39 @@ unset($item);
 | `getMap($ids, $fillName)` | 批量查询，返回 map |
 | `fillOne($data, &$item, $fillName)` | 单条回填 |
 | `fillMap($dataMap, &$item, $fillName)` | 按 map 回填单条 |
+
+## DateHelper 日期工具
+
+```php
+use Wenhao\Wrap\DateHelper;
+
+// 格式化日期时间（留空取当前时间，无效日期兜底返回当前时间）
+DateHelper::getFormatDateTime('Y-m-d', '2026-12-09');
+
+// 某月的起止时间
+DateHelper::getCurrentMonth('2026-12-09');
+// => ['start' => '2026-12-01 00:00:00', 'end' => '2026-12-31 23:59:59']
+
+// 两个日期之间的所有日期（含首尾）
+DateHelper::getDateFromRange('2026-12-01', '2026-12-03');
+// => ['2026-12-01', '2026-12-02', '2026-12-03']
+
+// 某日期所在自然周（周一 ~ 周日），留空取本周
+DateHelper::getWeekRange('2026-12-09');
+// => ['2026-12-07', '2026-12-13']
+
+// 某年份的起止完整时间（注意：参数传 4 位年份，如 '2026'）
+DateHelper::yearRange('2026');
+// => ['2026-01-01 00:00:00', '2026-12-31 23:59:59']
+```
+
+| 方法 | 说明 |
+|---|---|
+| `getFormatDateTime($fmt, $date)` | 格式化日期时间，`$date` 留空取当前时间 |
+| `getCurrentMonth($date)` | 某月起止时间，返回 `['start', 'end']` |
+| `getDateFromRange($start, $end)` | 日期区间内所有日期（含首尾），格式 Y-m-d |
+| `getWeekRange($date)` | 所在自然周起止，返回 `[周一, 周日]` |
+| `yearRange($date)` | 年份起止时间，参数为 4 位年份字符串 |
 
 ## 说明
 
