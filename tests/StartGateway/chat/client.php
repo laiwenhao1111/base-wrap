@@ -4,7 +4,7 @@
  *
  * 用法：php tests/client.php 1001 token-1001
  */
-require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/../../../vendor/autoload.php';
 require_once __DIR__ . '/MyEvents.php';
 
 $uid   = $argv[1] ?? '1001';
