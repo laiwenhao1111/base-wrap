@@ -1,6 +1,6 @@
 <?php
 
-namespace StartGateway;
+namespace StartGateway\chat;
 
 use GatewayWorker\Lib\Gateway;
 

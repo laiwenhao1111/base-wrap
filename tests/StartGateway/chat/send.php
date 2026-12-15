@@ -7,7 +7,7 @@
  *   php tests/send.php                      # 在线状态演示
  */
 
-use StartGateway\MyChat;
+use StartGateway\chat\MyChat;
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/MyChat.php';
