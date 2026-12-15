@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/MyEvents.php';
 
 $worker = new BusinessWorker();
-$worker->name = 'Demo-BusinessWorker';
+$worker->name = 'BusinessWorker';
 $worker->count = 1;
 $worker->registerAddress = '127.0.0.1:1236';
 $worker->eventHandler = '\StartGateway\MyEvents'; // 指向继承示范子类（composer 自动加载）
