@@ -163,3 +163,72 @@ DateHelper::yearRange('2026');
 - 批量查询的 ids 会自动 `array_unique` 去重。
 - 回填字段缺省时统一填空字符串 `''`，保证键存在。
 - 未在 `fillCondition()` 中定义的类型会直接报错（undefined index），方便及早发现配置遗漏。
+
+---
+
+# Workman：GatewayWorker 封装（WS 推送）
+
+目录结构（对齐官方 demo 文件名，拆成 Start / Server 两层）：
+
+```
+src/Workman/
+├── Start/                          # 统一入口层
+│   ├── start.php                   # Linux 统一启动：php start.php start -d
+│   └── start_for_win.bat           # Windows 双击启动三个服务
+├── Server/                         # 服务与事件层
+│   ├── start_register.php          # Register（指挥台，1236）
+│   ├── start_gateway.php           # Gateway（对外 WS，18800/ws/bridge）
+│   ├── start_businessworker.php    # BusinessWorker（eventHandler 在这里指到项目子类）
+│   └── Events.php                  # 事件骨架：auth 鉴权 + bindUid + 心跳 + 钩子（无业务）
+└── Chat.php                        # HTTP 侧发消息 API（sendToUid / sendToGroup / ...）
+```
+
+## 使用步骤
+
+1. **继承 Events**：项目侧子类实现 `auth($token)`（查库得 uid），其余钩子按需覆写：
+
+```php
+class MyEvents extends \Wenhao\Wrap\StartGateway\Server\Events
+{
+    protected static function auth($token)
+    {
+        return Db::table('user_token')->where('token', $token)->value('uid') ?: false;
+    }
+}
+```
+
+2. **改 eventHandler**：`Server/start_businessworker.php` 里
+   `$worker->eventHandler = '\App\Ws\MyEvents';`
+
+3. **客户端连接**：连 `ws://主机:18800/ws/bridge`，首包发
+   `{"type":"auth","token":"xxx"}` → 收到 `auth_ok` 即已绑定 uid；
+   之后每 20~30 秒发 `{"type":"ping"}` 维持心跳。
+
+4. **HTTP 侧发消息**（Yii / ThinkPHP / Laravel 控制器里，先落库再推送）：
+
+```php
+use Wenhao\Wrap\StartGateway\Chat;
+
+Chat::sendToUid($toUid, ['from' => $from, 'msg' => $msg]);          // 在线推送
+Chat::sendToUidOr($toUid, $data, function ($uid, $payload) {        // 离线兜底
+    // 标记未读等
+});
+Chat::sendToGroup($group, $data);                                   // 群发
+Chat::isUidOnline($uid);                                            // 在线判断
+```
+
+## 启动命令
+
+```bash
+# Windows：双击 src/Workman/Start/start_for_win.bat
+# Linux：
+php src/Workman/Start/start.php start -d     # 统一启动三服务
+php src/Workman/Start/start.php stop         # 停止
+php src/Workman/Start/start.php status       # 状态
+```
+
+> 拆机部署（WS 服务独立一台机）时，HTTP 侧改用 gatewayclient：
+> `Chat::setRegisterAddress('远程IP:1236')` 并把 Chat 的 `use` 换成
+> `GatewayClient\Gateway`，其余代码零改动。
+
+演示见 `tests/README.md`。
